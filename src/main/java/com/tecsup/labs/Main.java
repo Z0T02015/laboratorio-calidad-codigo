@@ -1,18 +1,34 @@
 package com.tecsup.labs;
 
-public class Main {
+/**
+ * Clase principal de ejecución.
+ */
+public final class Main {
 
-    public static void main(String[] args) {
+    /**
+     * Constructor privado para evitar instanciación.
+     */
+    private Main() {
+        throw new IllegalStateException("Utility class");
+    }
+
+    /**
+     * Método principal.
+     * 
+     * @param args argumentos de entrada
+     */
+    public static void main(final String[] args) {
+
         UserRegistrationService service = new UserRegistrationService();
 
-        // Casos de prueba simples
-        service.registerUser("juan", "123", "juan@correo"); // Contraseña muy corta
-        System.out.println(service.lastErrorMessage);
+        System.out.println(
+                "Registro: " + 
+                service.registerUser("cristhian", "123456", "cris@mail.com")
+        );
 
-        service.registerUser(null, "12345678", "correo-sin-arroba"); // username null
-        System.out.println(service.lastErrorMessage);
-
-        service.registerUser("error", "12345678", "error@correo.com"); // fuerza excepción
-        System.out.println(service.lastErrorMessage);
+        System.out.println(
+                "Último error: " + 
+                service.getLastErrorMessage()
+        );
     }
 }
